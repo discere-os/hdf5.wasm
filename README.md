@@ -1,3 +1,15 @@
+# @discere-os/hdf5.wasm
+
+WebAssembly port of HDF5 - Hierarchical Data Format 5, high-performance data management library with scientific computing support and SIMD optimizations.
+
+[![CI/CD](https://github.com/discere-os/discere-nucleus/actions/workflows/hdf5-wasm-ci.yml/badge.svg)](https://github.com/discere-os/discere-nucleus/actions)
+[![JSR](https://jsr.io/badges/@discere-os/hdf5.wasm)](https://jsr.io/@discere-os/hdf5.wasm)
+[![npm version](https://badge.fury.io/js/@discere-os%2Fhdf5.wasm.svg)](https://badge.fury.io/js/@discere-os%2Fhdf5.wasm)
+[![License](https://img.shields.io/badge/License-BSD--3--Clause-blue.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/status-alpha-orange.svg)](https://github.com/discere-os/discere-nucleus)
+
+## About HDF5
+
 HDF5 version 2.0.0-2 currently under development
 
 > [!WARNING]
@@ -9,22 +21,6 @@ HDF5 version 2.0.0-2 currently under development
 
 ![HDF5 Logo][u3]
 
-[![develop cmake build status](https://img.shields.io/github/actions/workflow/status/HDFGroup/hdf5/cmake.yml?branch=develop&label=HDF5%20develop%20CMake%20CI)](https://github.com/HDFGroup/hdf5/actions/workflows/cmake.yml?query=branch%3Adevelop)
-[![HDF5 develop daily build status](https://img.shields.io/github/actions/workflow/status/HDFGroup/hdf5/daily-schedule.yml?branch=develop&label=HDF5%20develop%20daily%20build)](https://github.com/HDFGroup/hdf5/actions/workflows/daily-schedule.yml?query=branch%3Adevelop)
-[![HDF-EOS5 build status](https://img.shields.io/github/actions/workflow/status/HDFGroup/hdf5/hdfeos5.yml?branch=develop&label=HDF-EOS5)](https://github.com/HDFGroup/hdf5/actions/workflows/hdfeos5.yml?query=branch%3Adevelop)
-[![netCDF build status](https://img.shields.io/github/actions/workflow/status/HDFGroup/hdf5/netcdf.yml?branch=develop&label=netCDF)](https://github.com/HDFGroup/hdf5/actions/workflows/netcdf.yml?query=branch%3Adevelop)
-[![h5py build status](https://img.shields.io/github/actions/workflow/status/HDFGroup/hdf5/h5py.yml?branch=develop&label=h5py)](https://github.com/HDFGroup/hdf5/actions/workflows/h5py.yml?query=branch%3Adevelop)
-[![CVE regression](https://img.shields.io/github/actions/workflow/status/HDFGroup/hdf5/cve.yml?branch=develop&label=CVE)](https://github.com/HDFGroup/hdf5/actions/workflows/cve.yml?query=branch%3Adevelop)
-[![HDF5 VOL connectors build status](https://img.shields.io/github/actions/workflow/status/HDFGroup/hdf5/vol.yml?branch=develop&label=HDF5-VOL)](https://github.com/HDFGroup/hdf5/actions/workflows/vol.yml?query=branch%3Adevelop)
-[![HDF5 VFD build status](https://img.shields.io/github/actions/workflow/status/HDFGroup/hdf5/vfd.yml?branch=develop&label=HDF5-VFD)](https://github.com/HDFGroup/hdf5/actions/workflows/vfd.yml?query=branch%3Adevelop)
-[![BSD](https://img.shields.io/badge/License-BSD-blue.svg)](https://github.com/HDFGroup/hdf5/blob/develop/LICENSE)
-[![OSS-Fuzz Status](https://oss-fuzz-build-logs.storage.googleapis.com/badges/hdf5.svg)](https://oss-fuzz-build-logs.storage.googleapis.com/index.html#hdf5)
-[![Link Checker Status](https://github.com/HDFGroup/hdf5/actions/workflows/linkchecker.yml/badge.svg)](https://github.com/HDFGroup/hdf5/actions/workflows/linkchecker.yml)
-
-[HPC configure/build/test results](https://my.cdash.org/index.php?project=HDF5)
-
-*Please refer to the release_docs/INSTALL file for installation/usage instructions.*
-
 This repository contains a high-performance library's source code and a file format
 specification that implements the HDF5® data model. The model has been adopted across
 many industries, and this implementation has become a de facto data management standard
@@ -32,9 +28,41 @@ in science, engineering, and research communities worldwide.
 
 The HDF Group is the developer, maintainer, and steward of HDF5 software. Find more
 information about The HDF Group, the HDF5 Community, and other HDF5 software projects,
-tools, and services at [The HDF Group's website](https://www.hdfgroup.org/). 
+tools, and services at [The HDF Group's website](https://www.hdfgroup.org/).
 
-DOCUMENTATION
+## Features
+
+- Professional C/C++ library compiled to WebAssembly
+- SIMD optimizations for enhanced performance
+- Complete TypeScript API with type safety
+- Browser and Node.js compatibility
+- Modern development workflow with Deno
+- Scientific data management and analysis
+- Hierarchical data format support
+- High-performance I/O operations
+
+## Quick Start
+
+```bash
+# Install via npm
+npm install @discere-os/hdf5.wasm
+
+# Or use with Deno
+import Hdf5 from "https://deno.land/x/hdf5_wasm/mod.ts"
+```
+
+## Usage
+
+```typescript
+import Hdf5 from '@discere-os/hdf5.wasm'
+
+const lib = new Hdf5()
+await lib.initialize()
+
+// Use the library for scientific data management...
+```
+
+## DOCUMENTATION
 -------------
 Documentation for all HDF software is available at:
 
@@ -56,17 +84,13 @@ details for several common platforms and configurations.
 - USING_HDF5_CMake - Build and Install HDF5 Applications with CMake
 - USING_CMake_Examples - Build and Test HDF5 Examples with CMake
 
-
-
-HELP AND SUPPORT
+## HELP AND SUPPORT
 ----------------
-The HDF Group staffs a free Help Desk accessible at [https://help.hdfgroup.org](https://help.hdfgroup.org) and also monitors the [Forum](https://forum.hdfgroup.org). Our free support service is community-based and handled as time allows. We’ll do our best to respond to your question as soon as possible, but please note that response times may vary depending on the complexity of the issue and staff availability.
+The HDF Group staffs a free Help Desk accessible at [https://help.hdfgroup.org](https://help.hdfgroup.org) and also monitors the [Forum](https://forum.hdfgroup.org). Our free support service is community-based and handled as time allows. We'll do our best to respond to your question as soon as possible, but please note that response times may vary depending on the complexity of the issue and staff availability.
 
 If you're interested in guaranteed response and resolution times, a dedicated technical account manager, and more benefits (all while supporting the open-source work of The HDF Group), please check out [Priority Support](https://www.hdfgroup.org/solutions/priority-support/).
 
-
-
-FORUM and NEWS
+## FORUM and NEWS
 --------------
 The [HDF Forum](https://forum.hdfgroup.org) is provided for public announcements, technical questions, and discussions
 of interest to the general HDF5 Community.
@@ -82,10 +106,10 @@ Posting requires completing a simple registration and allows one to join in the
 conversation.  Please read the [instructions](https://forum.hdfgroup.org/t/quickstart-guide-welcome-to-the-new-hdf-forum
 ) for more information on how to get started.
 
-RELEASE SCHEDULE
+## RELEASE SCHEDULE
 ----------------
 
-![HDF5 release schedule][u2] 
+![HDF5 release schedule][u2]
 
 HDF5 does not follow a regular release schedule. Instead, updates are based on the
 introduction of new features and the resolution of bugs. However, we aim to have at
@@ -109,7 +133,7 @@ The badge above shows the current progress of release-blocking issues with color
 
 Click the badge to view the detailed project board with current release-blocking issues.
 
-SNAPSHOTS, PREVIOUS RELEASES AND SOURCE CODE
+## SNAPSHOTS, PREVIOUS RELEASES AND SOURCE CODE
 --------------------------------------------
 Periodically development code snapshots are provided at the following URL:
 
@@ -132,3 +156,19 @@ Development code is available at our Github location:
 [u3]: https://github.com/HDFGroup/hdf5/blob/develop/doxygen/img/HDF5.png
 [u4]: https://github.com/HDFGroup/hdf5/blob/develop/release_docs
 
+## 💖 Support This Work
+
+This WebAssembly port is part of a larger effort to bring professional desktop applications to browsers with native performance.
+
+**👨‍💻 About the Maintainer**: [Isaac Johnston (@superstructor)](https://github.com/superstructor) - Building foundational browser-native computing infrastructure through systematic C/C++ to WebAssembly porting.
+
+**📊 Impact**: 70+ open source WASM libraries enabling professional applications like Blender, GIMP, and scientific computing tools to run natively in browsers.
+
+**🚀 Your Support Enables**:
+- Continued maintenance and updates
+- Performance optimizations
+- New library ports and integrations
+- Documentation and tutorials
+- Cross-browser compatibility testing
+
+**[💖 Sponsor this work](https://github.com/sponsors/superstructor)** to help build the future of browser-native computing.
